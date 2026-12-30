@@ -88,7 +88,7 @@ Backups are created when AirCard overwrites existing artwork files or removes Wa
 
 ### Artwork format
 
-Card artwork is rendered at **1536 × 969**. The supplied image should be a full-bleed rectangle with **square corners** — do not bake rounded corners into the image; Wallet applies its own rounded card mask. Use opaque PNG/JPEG (transparent corners can let the original card color show through).
+Card artwork is rendered at **1536 × 969**. Whenever possible, provide an image with **square corners** — AirCard automatically crops and frames it for you, and Apple Wallet applies its own rounded card mask. Avoid pre-rounded corners or transparent edges (transparent corners can let the original card color show through); opaque PNG/JPEG works best.
 
 #### Sample artwork
 
