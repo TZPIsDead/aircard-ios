@@ -90,6 +90,12 @@ Backups are created when AirCard overwrites existing artwork files or removes Wa
 
 Card artwork is rendered at **1536 × 969**. The supplied image should be a full-bleed rectangle with **square corners** — do not bake rounded corners into the image; Wallet applies its own rounded card mask. Use opaque PNG/JPEG (transparent corners can let the original card color show through).
 
+#### Sample artwork
+
+You can save the sample card face below to test AirCard ([`examples/suica-chiikawa-park.jpg`](examples/suica-chiikawa-park.jpg)):
+
+<img src="examples/suica-chiikawa-park.jpg" alt="Sample Suica Chiikawa Park card artwork" width="420">
+
 ---
 
 ## Build From Source
