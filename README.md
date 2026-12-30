@@ -6,8 +6,6 @@
 
 AirCard runs directly on your iPhone and customizes Apple Wallet / Apple Pay card faces without a Mac, USB cable, or jailbreak. It reads and writes Wallet card artwork through the embedded **hotd0g** / **worse_query** sandbox-access layer (a subset of WQ Files).
 
-Bundle ID: `sb.moe.aircard`
-
 > **Disclaimer:** This project is not affiliated with, endorsed by, or sponsored by Apple Inc. Use at your own risk. Modifying Wallet pass files may affect system stability. Keep backups before applying skins.
 
 ---
