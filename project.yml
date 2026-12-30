@@ -1,0 +1,77 @@
+name: AirCard
+options:
+  minimumXcodeGenVersion: "2.38.0"
+  deploymentTarget:
+    iOS: "15.0"
+  defaultConfig: Debug
+  generateEmptyDirectories: true
+  groupSortPosition: top
+  developmentLanguage: en
+
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "15.0"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Manual
+    PROVISIONING_PROFILE_SPECIFIER: ""
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    GENERATE_INFOPLIST_FILE: NO
+    ENABLE_BITCODE: NO
+    CLANG_ENABLE_MODULES: YES
+
+targets:
+  AirCard:
+    type: application
+    platform: iOS
+    sources:
+      - path: AirCard
+        excludes:
+          - Info.plist
+          - AirCard.entitlements
+          - AirCard-NoGroup.entitlements
+          - AirCard-TrollStore.entitlements
+      - path: Vendor/WQAccess
+        excludes:
+          - LICENSE
+    dependencies:
+      - sdk: UniformTypeIdentifiers.framework
+      - sdk: PhotosUI.framework
+      - sdk: QuartzCore.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: sb.moe.aircard
+        PRODUCT_NAME: AirCard
+        INFOPLIST_FILE: AirCard/Info.plist
+        SWIFT_OBJC_BRIDGING_HEADER: AirCard/AirCard-Bridging-Header.h
+        HEADER_SEARCH_PATHS:
+          - "$(SRCROOT)/Vendor/WQAccess"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/Frameworks"
+        OTHER_LDFLAGS:
+          - "-lsqlite3"
+        OTHER_SWIFT_FLAGS:
+          - "-Xfrontend"
+          - "-disable-sandbox"
+        GCC_TREAT_WARNINGS_AS_ERRORS: NO
+        SWIFT_TREAT_WARNINGS_AS_ERRORS: NO
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
+          SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+
+schemes:
+  AirCard:
+    build:
+      targets:
+        AirCard: all
+    run:
+      config: Debug
+    archive:
+      config: Release
